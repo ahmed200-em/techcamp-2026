@@ -159,9 +159,19 @@ main:focus { outline: none; }
   font-style: normal;
 }
 
+.hero-date {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-top: 1.3rem;
+  font-weight: 750;
+}
+
+.hero-date svg { color: var(--accent); flex: 0 0 auto; }
+
 .hero-intro {
   max-width: 28rem;
-  margin-top: 1.25rem;
+  margin-top: .65rem;
   color: var(--dark-muted);
   font-size: clamp(1rem, 2vw, 1.21rem);
   line-height: 1.55;
@@ -321,6 +331,19 @@ main:focus { outline: none; }
   color: #42443d;
   font: 400 .8125rem/1.5 var(--mono-font);
 }
+
+.track-action {
+  align-self: flex-start;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  border: 1px solid #7d8274;
+  border-radius: .4rem;
+  padding: .45rem .8rem;
+  font-weight: 750;
+  transition: background .15s ease;
+}
+
+.track-action:hover { background: #eaf3d1; }
 
 .coach-section {
   border-block: 1px solid var(--line);

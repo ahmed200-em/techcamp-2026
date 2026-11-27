@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import {
-  CalendarDays, CodeXml, Github, Instagram, Layers3, MapPin, Menu, Minus, Plus, X,
+  CalendarDays, CodeXml, Github, Instagram, Layers3, MapPin, Menu, Minus, Plus, Ticket, X,
 } from 'lucide-react'
 import { coaches, faqs, tracks } from './content.js'
+import Registration from './Registration.jsx'
 
 const images = `${import.meta.env.BASE_URL}images/`
 const sections = [
@@ -22,6 +23,7 @@ function Brand() {
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButton = useRef(null)
 
   return (
     <header className="site-header">
@@ -32,6 +34,7 @@ function Header() {
         </nav>
         <span className="header-location"><MapPin size={15} aria-hidden="true" /> Brussels, Belgium</span>
         <button
+          ref={menuButton}
           type="button"
           className="menu-toggle"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -49,7 +52,7 @@ function Header() {
           onKeyDown={event => {
             if (event.key === 'Escape') {
               setMenuOpen(false)
-              document.querySelector('.menu-toggle')?.focus()
+              menuButton.current?.focus()
             }
           }}
         >
@@ -62,7 +65,7 @@ function Header() {
   )
 }
 
-function Hero() {
+function Hero({ onRegister }) {
   return (
     <section className="hero" aria-labelledby="event-title">
       <div className="shell">
@@ -70,8 +73,9 @@ function Hero() {
           <div className="hero-copy">
             <p className="eyebrow"><span aria-hidden="true" /> TechCamp 2026 · Coding bootcamp</p>
             <h1 id="event-title">Build what’s<br /><em>next.</em></h1>
+            <p className="hero-date"><CalendarDays size={18} aria-hidden="true" /> March 14–16, 2026 · Brussels</p>
             <p className="hero-intro">Three days of hands-on workshops, expert coaching, and a project to take home.</p>
-            <a className="action" href="#tracks">Explore tracks</a>
+            <button className="action" type="button" onClick={() => onRegister()}>Register now</button>
           </div>
           <figure className="hero-visual">
             <img
@@ -86,16 +90,16 @@ function Hero() {
         </div>
         <dl className="event-details">
           <div>
-            <CalendarDays aria-hidden="true" />
-            <div><dt>When</dt><dd>March 14–16, 2026</dd></div>
-          </div>
-          <div>
             <MapPin aria-hidden="true" />
-            <div><dt>Where</dt><dd>Tour &amp; Taxis, Brussels</dd></div>
+            <div><dt>Venue</dt><dd>Tour &amp; Taxis, Brussels</dd></div>
           </div>
           <div>
             <Layers3 aria-hidden="true" />
             <div><dt>Format</dt><dd>3 hands-on tracks</dd></div>
+          </div>
+          <div>
+            <Ticket aria-hidden="true" />
+            <div><dt>Admission</dt><dd>Free to attend</dd></div>
           </div>
         </dl>
       </div>
@@ -103,7 +107,7 @@ function Hero() {
   )
 }
 
-function Tracks() {
+function Tracks({ onRegister }) {
   return (
     <section id="tracks" className="section shell" aria-labelledby="tracks-title">
       <div className="section-heading">
@@ -122,6 +126,14 @@ function Tracks() {
             <ul aria-label="Topics">
               {topics.map(topic => <li key={topic}>{topic}</li>)}
             </ul>
+            <button
+              className="track-action"
+              type="button"
+              aria-label={`Choose ${title}`}
+              onClick={() => onRegister(id)}
+            >
+              Choose track
+            </button>
           </article>
         ))}
       </div>
@@ -219,17 +231,26 @@ function Footer() {
 }
 
 export default function App() {
+  const [registration, setRegistration] = useState(null)
+
+  function openRegistration(track) {
+    setRegistration({ track })
+  }
+
   return (
     <div id="top">
       <a className="skip-link" href="#main">Skip to content</a>
       <Header />
       <main id="main" tabIndex={-1}>
-        <Hero />
-        <Tracks />
+        <Hero onRegister={openRegistration} />
+        <Tracks onRegister={openRegistration} />
         <Coaches />
         <FAQ />
       </main>
       <Footer />
+      {registration && (
+        <Registration track={registration.track} tracks={tracks} onClose={() => setRegistration(null)} />
+      )}
     </div>
   )
 }
