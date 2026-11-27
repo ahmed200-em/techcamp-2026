@@ -150,13 +150,13 @@ function Coaches() {
             <p className="eyebrow">Your mentors</p>
             <h2 id="coaches-title">Meet the coaches.</h2>
           </div>
-          <p>Get hands-on guidance from people who build and teach for a living.</p>
+          <p>Get hands-on guidance in coding, web design, and digital marketing.</p>
         </div>
         <div className="coach-grid">
-          {coaches.map(({ name, role, bio, image }) => (
+          {coaches.map(({ name, role, bio }) => (
             <article className="coach-card" key={name}>
-              <img src={`${images}${image}`} alt="" width="560" height="560" loading="lazy" />
-              <div className="coach-copy">
+              <span className="coach-initial" aria-hidden="true">{name[0]}</span>
+              <div>
                 <h3>{name}</h3>
                 <p className="coach-role">{role}</p>
                 <p className="coach-bio">{bio}</p>

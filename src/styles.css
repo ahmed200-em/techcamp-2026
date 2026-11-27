@@ -350,26 +350,29 @@ main:focus { outline: none; }
   background: #edf0e7;
 }
 
-.coach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-
 .coach-card {
+  display: flex;
+  align-items: flex-start;
+  gap: .9rem;
   min-width: 0;
-  overflow: hidden;
+  padding: 1rem;
   border: 1px solid var(--line);
   border-radius: .65rem;
   background: var(--paper);
 }
 
-.coach-card img {
-  display: block;
-  width: 100%;
-  height: auto;
+.coach-initial {
+  display: grid;
+  width: 3rem;
   aspect-ratio: 1;
-  object-fit: cover;
-  background: #303327;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: .45rem;
+  background: #e5f3bd;
+  color: #344d0a;
+  font: 750 1.65rem/1 var(--heading-font);
 }
 
-.coach-copy { padding: clamp(.7rem, 1.8vw, 1.1rem); }
 .coach-card h3 { line-height: 1.17; }
 
 .coach-role {
@@ -449,6 +452,8 @@ main:focus { outline: none; }
 @media (min-width: 40rem) {
   .shell { width: min(100% - 4rem, 74rem); }
   .event-details { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .coach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .coach-card { flex-direction: column; padding: 1.15rem; }
 }
 
 @media (min-width: 48rem) {
@@ -468,8 +473,12 @@ main:focus { outline: none; }
   .event-details svg { width: 1.4rem; }
   .section-heading { grid-template-columns: 1fr minmax(15rem, 26%); align-items: end; margin-bottom: 2.2rem; }
   .track-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .coach-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .coach-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .faq-section { grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr); }
+}
+
+@media (min-width: 68rem) {
+  .coach-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

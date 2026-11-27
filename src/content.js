@@ -26,28 +26,29 @@ export const tracks = [
 
 export const coaches = [
   {
-    name: 'Nadia Benali',
-    role: 'Senior Frontend Engineer',
-    bio: 'Nadia helps developers turn design ideas into accessible, responsive interfaces.',
-    image: 'nadia.webp',
+    name: 'Zakaria',
+    role: 'Full-Stack Developer & Coding Coach',
+    bio: 'Build a small app with Zakaria and see how the interface and server work together.',
   },
   {
-    name: 'Elias Vermeulen',
-    role: 'Product Designer',
-    bio: 'Elias teaches practical ways to prototype, run usability tests, and act on feedback.',
-    image: 'elias.webp',
+    name: 'Bassam',
+    role: 'Digital Marketing Coach',
+    bio: 'Work with Bassam to identify your audience and explain what your project offers.',
   },
   {
-    name: 'Maya Okafor',
-    role: 'Data Scientist',
-    bio: 'Maya guides beginners through exploring messy data and building their first model.',
-    image: 'maya.webp',
+    name: 'Hamza',
+    role: 'Full-Stack Mentor',
+    bio: 'Bring a bug to Hamza and practice tracing it from the browser to the server.',
   },
   {
-    name: 'Jonas Kim',
-    role: 'Developer Advocate',
-    bio: 'Jonas runs hands-on workshops and helps new developers debug their first projects.',
-    image: 'jonas.webp',
+    name: 'Oussama',
+    role: 'Full-Stack Mentor',
+    bio: 'Plan a feature with Oussama and break it into small steps you can build and test.',
+  },
+  {
+    name: 'Abdou',
+    role: 'Web Designer',
+    bio: 'Explore layout, typography, and spacing with Abdou to make your pages easier to use.',
   },
 ]
 
